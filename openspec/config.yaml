@@ -1,0 +1,81 @@
+schema: spec-driven
+
+context: |
+  Project: LibraryService Web API (HackerRank1)
+  Runtime: ASP.NET Core on .NET 8.0 with nullable reference types and implicit usings
+  Data: Entity Framework Core 8.0.2 with Npgsql/PostgreSQL (Supabase)
+  API: Controllers, dependency injection, JWT bearer authentication, CORS, and Swagger
+  Current architecture: Single web project with controllers, services, DTOs, DbContext, entities, and migrations
+  Tests: xUnit integration tests with WebApplicationFactory and SQLite in-memory database
+  Constraints: Preserve endpoints, behavior, InitialCreate migration, schema, and secret hygiene
+
+strict_tdd: true
+
+testing:
+  detected: 2026-08-12
+  runner:
+    framework: xUnit with Microsoft.NET.Test.Sdk
+    command: dotnet test HackerRank1.sln
+    status: available
+  layers:
+    unit:
+      available: false
+      tool: null
+    integration:
+      available: true
+      tool: WebApplicationFactory, xUnit, SQLite in-memory
+    e2e:
+      available: false
+      tool: null
+  coverage:
+    available: false
+    command: null
+  quality:
+    linter:
+      available: false
+      command: null
+    type_checker:
+      available: true
+      command: dotnet build HackerRank1.sln
+    formatter:
+      available: true
+      command: dotnet format HackerRank1.sln --verify-no-changes
+  verification_note: Test execution could not be completed during initialization because NuGet network access and worktree build-output writes were blocked by the execution environment.
+
+rules:
+  proposal:
+    - Preserve existing API endpoints, behavior, Supabase/PostgreSQL integration, Swagger, and authentication.
+    - Keep the verified .NET 8 and Entity Framework Core 8 stack; do not downgrade to the prompt's outdated .NET 6 assumptions.
+    - Include a rollback plan and a migration-preservation strategy.
+    - Do not expose credentials in artifacts, logs, documentation, or commits.
+  specs:
+    - Use RFC 2119 keywords and Given/When/Then scenarios.
+    - Specify behavior preservation and architecture boundaries without inventing product behavior.
+    - Treat the existing InitialCreate migration and PostgreSQL schema as compatibility constraints.
+  design:
+    - Adapt the requested architecture to the current controllers, services, namespaces, tests, and migration layout.
+    - Prefer minimal safe moves and explicit dependency direction over a complete rewrite.
+    - List every file and folder to create, move, or modify.
+    - Define how migration metadata remains compatible after namespace or folder changes.
+  tasks:
+    - Group work into small, reviewable phases with explicit verification.
+    - Keep tests and production changes in the same work unit.
+    - Include a Review Workload Forecast.
+  apply:
+    guidelines:
+      - Preserve working behavior and avoid unrelated changes.
+      - Never write or log Supabase credentials.
+      - Keep the existing InitialCreate migration and database schema stable.
+    tdd: true
+    test_command: dotnet test HackerRank1.sln
+  verify:
+    test_command: dotnet test HackerRank1.sln
+    build_command: dotnet build HackerRank1.sln
+    migration_command: dotnet ef migrations list --project HackerRank1/HackerRank1.csproj --startup-project HackerRank1/HackerRank1.csproj
+    coverage_threshold: 0
+    manual:
+      - Start the API in Development and verify Swagger loads.
+      - Exercise the existing Library and Book endpoints and compare status codes and payloads.
+  archive:
+    - Warn before merging destructive deltas.
+    - Preserve the archived change as an immutable audit trail.
