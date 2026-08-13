@@ -1,0 +1,57 @@
+schema: spec-driven
+
+context: |
+  Tech stack: ASP.NET Core Web API targeting .NET 8 with nullable reference types enabled.
+  Persistence: Entity Framework Core 8.0.2 and Npgsql 8.0.2 for PostgreSQL/Supabase.
+  API: Controllers, dependency injection, JWT bearer authentication, CORS, and Swagger.
+  Architecture: One web project; controllers call services that query LibraryContext directly.
+  Database: InitialCreate defines Libraries and Books with a required cascade-delete relationship.
+  Testing: xUnit integration tests use WebApplicationFactory and SQLite in-memory infrastructure.
+  Security: appsettings.Development.json is ignored; credentials must never enter artifacts or commits.
+
+strict_tdd: true
+
+testing:
+  detected: "2026-08-12"
+  test_runner:
+    framework: xUnit
+    command: dotnet test HackerRank1.sln
+  layers:
+    unit: { available: false, tool: null }
+    integration: { available: true, tool: "xUnit, WebApplicationFactory, EF Core SQLite" }
+    e2e: { available: false, tool: null }
+  coverage: { available: false, command: null }
+  quality:
+    linter: { available: false, command: null }
+    type_checker: { available: true, command: "dotnet build HackerRank1.sln" }
+    formatter: { available: true, command: "dotnet format HackerRank1.sln --verify-no-changes" }
+  database_verification:
+    migrations_command: "dotnet ef migrations list --project HackerRank1/HackerRank1.csproj --startup-project HackerRank1/HackerRank1.csproj"
+
+rules:
+  proposal:
+    - Preserve current API behavior and document rollback and migration-preservation strategies.
+    - Base stack statements on project files; preserve .NET 8 and EF Core 8.
+  specs:
+    - Use RFC 2119 keywords and Given/When/Then scenarios.
+    - Preserve routes, status codes, table names, columns, keys, and relationships.
+  design:
+    - Keep layer dependencies acyclic and credentials out of artifacts.
+    - Preserve InitialCreate migration identity and the existing Supabase schema.
+  tasks:
+    - Use hierarchical numbering, explicit file operations, and colocated verification.
+  apply:
+    guidelines:
+      - Prefer minimal refactoring and do not edit appsettings.Development.json.
+    tdd: true
+    test_command: dotnet test HackerRank1.sln
+  verify:
+    test_command: dotnet test HackerRank1.sln
+    build_command: dotnet build HackerRank1.sln
+    coverage_threshold: 0
+    additional_commands:
+      - dotnet ef migrations list --project HackerRank1/HackerRank1.csproj --startup-project HackerRank1/HackerRank1.csproj
+    manual_checks:
+      - Exercise preserved endpoints and status codes through Swagger.
+  archive:
+    - Warn before merging destructive or schema-changing deltas.

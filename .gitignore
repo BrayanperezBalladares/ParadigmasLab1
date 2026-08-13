@@ -31,3 +31,7 @@ Thumbs.db
 appsettings.*.local.json
 
 HackerRank1/appsettings.Development.json
+
+LibraryService.Api/appsettings.Development.json
+
+**/artifacts/
