@@ -1,0 +1,36 @@
+# Skill Registry
+
+Generated: 2026-08-12
+
+This file is an index. Delegated agents must read the referenced `SKILL.md` source before work.
+
+| Skill | Trigger / description | Scope | SKILL.md path |
+|---|---|---|---|
+| banner-design | Design banners for social media, ads, website heroes, creative assets, and print. Multiple art direction options with AI-generated visuals. Actions: design, create, generate banner. Platforms: Facebook, Twitter/X, LinkedIn, YouTube, Instagram, Google Display, website hero, print. Styles: minimalist, gradient, bold typography, photo-based, illustrated, geometric, retro, glassmorphism, 3D, neon, duotone, editorial, collage. Uses ui-ux-pro-max, frontend-design, ai-artist, ai-multimodal skills. | user | C:\Users\braya\.agents\skills\banner-design\SKILL.md |
+| branch-pr | Create Gentle AI pull requests with issue-first checks. Trigger: creating, opening, or preparing PRs for review. | user | C:\Users\braya\.agents\skills\branch-pr\SKILL.md |
+| brand | Brand voice, visual identity, messaging frameworks, asset management, brand consistency. Activate for branded content, tone of voice, marketing assets, brand compliance, style guides. | user | C:\Users\braya\.agents\skills\brand\SKILL.md |
+| chained-pr | Trigger: PRs over 400 lines, stacked PRs, review slices. Split oversized changes into chained PRs that protect review focus. | user | C:\Users\braya\.agents\skills\chained-pr\SKILL.md |
+| cognitive-doc-design | Design docs that reduce cognitive load. Trigger: writing guides, READMEs, RFCs, onboarding, architecture, or review-facing docs. | user | C:\Users\braya\.agents\skills\cognitive-doc-design\SKILL.md |
+| comment-writer | Write warm, direct collaboration comments. Trigger: PR feedback, issue replies, reviews, Slack messages, or GitHub comments. | user | C:\Users\braya\.agents\skills\comment-writer\SKILL.md |
+| design | Comprehensive design skill: brand identity, design tokens, UI styling, logo generation (55 styles, Gemini AI), corporate identity program (50 deliverables, CIP mockups), HTML presentations (Chart.js), banner design (22 styles, social/ads/web/print), icon design (15 styles, SVG, Gemini 3.1 Pro), social photos (HTMLâ†’screenshot, multi-platform). Actions: design logo, create CIP, generate mockups, build slides, design banner, generate icon, create social photos, social media images, brand identity, design system. Platforms: Facebook, Twitter, LinkedIn, YouTube, Instagram, Pinterest, TikTok, Threads, Google Ads. | user | C:\Users\braya\.agents\skills\design\SKILL.md |
+| design-system | Token architecture, component specifications, and slide generation. Three-layer tokens (primitiveâ†’semanticâ†’component), CSS variables, spacing/typography scales, component specs, strategic slide creation. Use for design tokens, systematic design, brand-compliant presentations. | user | C:\Users\braya\.agents\skills\design-system\SKILL.md |
+| frontend-app-builder | Use for new frontend applications, dashboards, games, creative websites, hero sections, and visually driven UI from scratch, or when the user explicitly asks for a redesign/restyle/modernization. Builds from clean, airy, high-taste, readable image-generated concept design with section-specific references, faithful implementation, and browser testing. | user | C:\Users\braya\.codex\skills\frontend-app-builder\SKILL.md |
+| gentle-ai-bench | Trigger: bench, journey, journeys, driven mode, gentle-ai-bench, journey corpus, j-numbers, bench axis. Author and verify gentle-ai bench journeys; go test ./bench never proves driven execution. | user | C:\Users\braya\.agents\skills\gentle-ai-bench\SKILL.md |
+| go-testing | Trigger: Go tests, go test coverage, Bubbletea teatest, golden files. Apply focused Go testing patterns. | user | C:\Users\braya\.agents\skills\go-testing\SKILL.md |
+| issue-creation | Create and triage GitHub issues from repository evidence. Trigger: issue creation, bug reports, feature requests, or issue approval. | user | C:\Users\braya\.agents\skills\issue-creation\SKILL.md |
+| judgment-day | Trigger: judgment day, dual review, adversarial review, juzgar. Run explicit blind dual review with at most two scoped fix/re-judgment rounds. | user | C:\Users\braya\.agents\skills\judgment-day\SKILL.md |
+| rdd-defect-workflow | Trigger: RDD, receipt-driven development, review authority, receipt/lineage, correction/recovery, delivery gate/kill switch, bounded review defects. Guide work. | user | C:\Users\braya\.agents\skills\rdd-defect-workflow\SKILL.md |
+| skill-creator | Trigger: new skills, agent instructions, documenting AI usage patterns. Create LLM-first skills with valid frontmatter. | user | C:\Users\braya\.agents\skills\skill-creator\SKILL.md |
+| skill-improver | Trigger: improve skills, audit skills, refactor skills, skill quality. Audit and upgrade existing LLM-first skills. | user | C:\Users\braya\.agents\skills\skill-improver\SKILL.md |
+| slides | Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas, and contextual slide strategies. | user | C:\Users\braya\.agents\skills\slides\SKILL.md |
+| systemic-issue-triage | Trigger: new issue, bug report, triage, backlog, issue flood, community report, root cause, dead-end, blocked user. Attack issues by root class, never one-by-one; fixes must shrink the system, not grow it. | user | C:\Users\braya\.agents\skills\systemic-issue-triage\SKILL.md |
+| ui-styling | Create beautiful, accessible user interfaces with shadcn/ui components (built on Radix UI + Tailwind), Tailwind CSS utility-first styling, and canvas-based visual designs. Use when building user interfaces, implementing design systems, creating responsive layouts, adding accessible components (dialogs, dropdowns, forms, tables), customizing themes and colors, implementing dark mode, generating visual designs and posters, or establishing consistent styling patterns across applications. | user | C:\Users\braya\.agents\skills\ui-styling\SKILL.md |
+| ui-ux-pro-max | UI/UX design intelligence with searchable database | user | C:\Users\braya\.agents\skills\ui-ux-pro-max\SKILL.md |
+| vercel-composition-patterns |  | user | C:\Users\braya\.codex\skills\composition-patterns\SKILL.md |
+| vercel-react-best-practices | React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pages, data fetching, bundle optimization, or performance improvements. | user | C:\Users\braya\.codex\skills\react-best-practices\SKILL.md |
+| web-design-guidelines | Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site against best practices". | user | C:\Users\braya\.codex\skills\web-design-guidelines\SKILL.md |
+| work-unit-commits | Plan commits as reviewable work units. Trigger: implementation, commit splitting, chained PRs, or keeping tests and docs with code. | user | C:\Users\braya\.agents\skills\work-unit-commits\SKILL.md |
+
+## Project Convention Files
+
+- No project-level AGENTS.md, CLAUDE.md, .cursorrules, GEMINI.md, or copilot-instructions.md file was found in this worktree.

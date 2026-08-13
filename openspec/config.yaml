@@ -1,0 +1,69 @@
+schema: spec-driven
+
+context: |
+  Project: HackerRank1 / LibraryService ASP.NET Core Web API.
+  Runtime: .NET 8 (net8.0); current machine SDK: 10.0.300.
+  Data: Entity Framework Core 8.0.2 with Npgsql 8.0.2 and PostgreSQL/Supabase.
+  API: Controllers, Startup-based dependency injection, JWT authentication, CORS, and Swagger.
+  Persistence: LibraryContext with Library and Book entities and an existing InitialCreate migration.
+  Tests: xUnit integration tests through WebApplicationFactory and SQLite; solution test project targets net8.0.
+  Constraints: preserve endpoints, schema, migration history, credentials, and current behavior during refactors.
+
+strict_tdd: true
+
+testing:
+  detected: 2026-08-12
+  runner:
+    framework: xUnit with Microsoft.NET.Test.Sdk
+    command: dotnet test HackerRank1.sln
+  layers:
+    unit:
+      available: false
+      tool: null
+    integration:
+      available: true
+      tool: WebApplicationFactory, xUnit, SQLite
+    e2e:
+      available: false
+      tool: null
+  coverage:
+    available: false
+    command: null
+  quality:
+    linter:
+      available: false
+      command: null
+    type_checker:
+      available: true
+      command: dotnet build HackerRank1.sln
+    formatter:
+      available: true
+      command: dotnet format HackerRank1.sln
+
+rules:
+  proposal:
+    - Prefer minimal, behavior-preserving changes over a rewrite.
+    - Explicitly identify endpoint, database-schema, and migration risks.
+  specs:
+    - Use RFC 2119 keywords and Given/When/Then scenarios.
+    - Preserve current API behavior unless an architecture boundary strictly requires a change.
+  design:
+    - Keep dependencies directed inward and avoid circular references.
+    - Document every created, moved, and modified path.
+    - Include a migration-preservation strategy for the existing Supabase schema and InitialCreate history.
+  tasks:
+    - Group tasks by reviewable phase and keep migration-preservation checks adjacent to persistence changes.
+    - Include build, test, migration-list, and manual Swagger verification tasks.
+  apply:
+    guidelines:
+      - Do not expose credentials in files, logs, documentation, or commits.
+      - Do not alter working functionality outside the selected architecture refactor.
+    tdd: true
+    test_command: dotnet test HackerRank1.sln
+  verify:
+    test_command: dotnet test HackerRank1.sln
+    build_command: dotnet build HackerRank1.sln
+    migration_command: dotnet ef migrations list --project HackerRank1/HackerRank1.csproj
+    coverage_threshold: 0
+  archive:
+    - Warn before merging destructive or schema-changing deltas.

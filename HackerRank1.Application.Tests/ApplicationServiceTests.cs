@@ -1,0 +1,15 @@
+using HackerRank1.Application.DTOs;
+using HackerRank1.Application.Interfaces;
+using HackerRank1.Application.Services;
+using HackerRank1.Domain.Entities;
+using Xunit;
+namespace HackerRank1.Application.Tests;
+
+public class ApplicationServiceTests
+{
+    [Fact] public async Task Library_service_maps_results_and_not_found() { var service = new LibraryService(new FakeLibraryRepository(new Library { Id = 7, Name = "Central", Location = "Downtown" })); var all = await service.GetAsync(null); var missing = await service.GetByIdAsync(99); var item = Assert.Single(all); Assert.Equal((7, "Central", "Downtown"), (item.Id, item.Name, item.Location)); Assert.True(missing.IsNotFound); }
+    [Fact] public async Task Library_service_creates_and_updates() { var repo = new FakeLibraryRepository(); var service = new LibraryService(repo); var created = await service.AddAsync(new LibraryRequest { Id = 3, Name = "North", Location = "Uptown" }); var updated = await service.UpdateAsync(3, new LibraryRequest { Id = 3, Name = "South", Location = "Harbor" }); Assert.Equal((3, "North", "Uptown"), (created.Value!.Id, created.Value.Name, created.Value.Location)); Assert.Equal("South", updated.Value!.Name); }
+    [Fact] public async Task Book_service_returns_books_and_not_found() { var service = new BookService(new FakeBookRepository(new Book { Id = 4, Name = "Dune", Category = "Sci-Fi", LibraryId = 2 }), new FakeLibraryRepository(new Library { Id = 2, Name = "Central", Location = "Town" })); var found = await service.GetAsync(2, null); var missing = await service.GetAsync(88, null); var book = Assert.Single(found.Value!); Assert.Equal((4, "Dune", "Sci-Fi", 2), (book.Id, book.Name, book.Category, book.LibraryId)); Assert.True(missing.IsNotFound); }
+    private sealed class FakeLibraryRepository(params Library[] libraries) : ILibraryRepository { private readonly List<Library> items = libraries.ToList(); public Task<IReadOnlyList<Library>> GetAsync(int[]? ids, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<Library>>(ids is null || ids.Length == 0 ? items : items.Where(x => ids.Contains(x.Id)).ToList()); public Task<Library?> GetByIdAsync(int id, CancellationToken ct = default) => Task.FromResult(items.SingleOrDefault(x => x.Id == id)); public Task<Library> AddAsync(Library library, CancellationToken ct = default) { items.Add(library); return Task.FromResult(library); } public Task<Library> UpdateAsync(Library library, CancellationToken ct = default) { var old = items.Single(x => x.Id == library.Id); old.Name = library.Name; old.Location = library.Location; return Task.FromResult(old); } }
+    private sealed class FakeBookRepository(params Book[] books) : IBookRepository { public Task<IReadOnlyList<Book>> GetAsync(int libraryId, int[]? ids, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<Book>>(books.Where(x => x.LibraryId == libraryId && (ids is null || ids.Length == 0 || ids.Contains(x.Id))).ToList()); }
+}

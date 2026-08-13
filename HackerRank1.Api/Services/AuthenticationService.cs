@@ -1,0 +1,2 @@
+using HackerRank1.Api.DTOs;
+namespace HackerRank1.Api.Services; public interface IAuthenticationService { Task<User?> AuthenticateAsync(string email, string password); } public sealed class AuthenticationService : IAuthenticationService { public Task<User?> AuthenticateAsync(string email, string password) => Task.FromResult(email == "admin" && password == "1234" ? new User { Id = 1, Email = email, Password = password, Role = "admin" } : null); }

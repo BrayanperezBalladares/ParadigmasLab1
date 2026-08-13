@@ -1,0 +1,7 @@
+using HackerRank1.Application.Common;
+using HackerRank1.Application.DTOs;
+using HackerRank1.Application.Interfaces;
+using HackerRank1.Domain.Entities;
+namespace HackerRank1.Application.Services;
+
+public sealed class LibraryService(ILibraryRepository repository) : ILibraryService { private static LibraryDto Map(Library x) => new() { Id = x.Id, Name = x.Name, Location = x.Location }; public async Task<IReadOnlyList<LibraryDto>> GetAsync(int[]? ids, CancellationToken ct = default) => (await repository.GetAsync(ids, ct)).Select(Map).ToList(); public async Task<ServiceResult<LibraryDto>> GetByIdAsync(int id, CancellationToken ct = default) { var x = await repository.GetByIdAsync(id, ct); return x is null ? ServiceResult<LibraryDto>.NotFound() : ServiceResult<LibraryDto>.Success(Map(x)); } public async Task<ServiceResult<LibraryDto>> AddAsync(LibraryRequest r, CancellationToken ct = default) => ServiceResult<LibraryDto>.Success(Map(await repository.AddAsync(new Library { Id = r.Id, Name = r.Name, Location = r.Location }, ct))); public async Task<ServiceResult<LibraryDto>> UpdateAsync(int id, LibraryRequest r, CancellationToken ct = default) { var x = await repository.GetByIdAsync(id, ct); if (x is null) return ServiceResult<LibraryDto>.NotFound(); x.Name = r.Name; x.Location = r.Location; return ServiceResult<LibraryDto>.Success(Map(await repository.UpdateAsync(x, ct))); } }

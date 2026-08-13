@@ -1,0 +1,3 @@
+namespace HackerRank1.Application.Common;
+
+public sealed class ServiceResult<T> { private ServiceResult(T? value, bool notFound, bool invalid) { Value = value; IsNotFound = notFound; IsInvalid = invalid; } public T? Value { get; } public bool IsNotFound { get; } public bool IsInvalid { get; } public static ServiceResult<T> Success(T value) => new(value, false, false); public static ServiceResult<T> NotFound() => new(default, true, false); public static ServiceResult<T> Invalid() => new(default, false, true); }
